@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aiscan"
+version = "0.1.0"
+description = "AIScan — AI 安全扫描器：LLM 模型安全测试 + MCP/Agent 代码审计"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "250wuyifan" }]
+keywords = ["ai", "security", "llm", "mcp", "scanner", "audit", "jailbreak"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Security",
+    "Programming Language :: Python :: 3",
+]
+dependencies = [
+    "openai>=1.0.0",
+    "typer>=0.9.0",
+    "rich>=13.0",
+    "tqdm>=4.60",
+    "gitpython>=3.1",
+    "jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+aiscan = "aiscan.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aiscan"]
